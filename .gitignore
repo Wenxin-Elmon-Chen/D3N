@@ -1,0 +1,13 @@
+data/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.hydra/
+outputs/
+logs/
+
+results/
+data/semi-syn/MIMIC_Extract/*.h5
+data/semi-syn/MIMIC_Extract/*_ground_truth_capo*.json

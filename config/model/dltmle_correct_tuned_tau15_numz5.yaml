@@ -1,0 +1,41 @@
+# @package _global_
+
+# DLTMLE_correct model configuration
+model:
+  name: dltmle_correct_tuned_tau15_numz5
+  
+  # Data-dependent dimensions (will be set automatically from dataset)
+  dim_static: ???                   # Will be set from dataset
+  dim_dynamic: ???                  # Will be set from dataset  
+  dim_treatments: ???               # Will be set from dataset
+  dim_outcomes: ???                 # Will be set from dataset
+  
+  # DLTMLE_correct_separate specific hyperparameters
+  
+  # Embedding dimensions
+  dim_emb: 16                     # Main embedding dimension
+  dim_emb_time: 8                 # Time embedding dimension
+  dim_emb_type: 8                 # Type embedding dimension
+  
+  # Model architecture
+  hidden_size: 32                 # Hidden size for transformer/RNN layers
+  num_layers: 3                   # Number of transformer/RNN layers
+  nhead: 4                        # Number of attention heads
+  dropout: 0.1                    # Dropout rate
+  
+  # Training parameters
+  learning_rate: 5e-3             # Learning rate
+  batch_size: 256                 # Batch size
+  
+  # Model configuration
+  alpha: 0.05                      # Alpha parameter
+  beta: 0.0                       # Beta parameter
+  outcome_type: 'continuous'          # 'binary' or 'continuous'
+  q_head: 'shared'                # Q-function head type
+  sdr_transformation: false       # Use SDR transformation
+  
+  # Hyperparameter tuning configuration
+  tune_hparams: false             # Enable hyperparameter tuning
+
+exp:
+  output_dir: './results/dltmle_correct_tuned_tau15_numz5'

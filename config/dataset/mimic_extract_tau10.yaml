@@ -1,0 +1,44 @@
+# @package _global_
+dataset:
+  _target_: src.data.mimic_extract.dataset.MIMICSynDatasetCollection
+  name: mimic_extract_tau10
+  # Binary treatment -> use multilabel (single logit + BCEWithLogits)
+  # treatment_mode param is for IGC-net
+  treatment_mode: multilabel
+  val_batch_size: 512
+
+  # Dimensions expected by D3-Net / DLTMLE adapters
+  # L is vitals (10) + Y_prev (1) = 11 in the semi-synthetic MIMIC-Extract simulation format.
+  dim_static: 1
+  dim_dynamic: 11
+  dim_vitals: 10                  # For IGC-net input format
+  dim_treatments: 1
+  dim_outcomes: 1
+
+  # Semi-synthetic generation parameters (see src/data/mimic_extract/simulation.py)
+  # lag = 8 follows DeepACE's paper, but we can make it harder.
+  T: 10
+  lag: 8
+  noise_Y: 0.5
+  noise_A: 0.5
+  seed: 42
+  h5file_path: ./data/semi-syn/MIMIC_Extract/all_hourly_data.h5
+
+  # Dataset sizes (increase test for better Monte-Carlo ground truth)
+  num_patients:
+    train: 800
+    val: 200
+    eval: 500
+    test: 200
+
+  # Counterfactual sequences
+  cf_seqs:
+    - [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    - [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    - [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+    - [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+
+  # Where to export / load Monte-Carlo ground truth CAPO
+  ground_truth_output_file: ./data/semi-syn/MIMIC_Extract/tau10_ground_truth_capo.json
+
+

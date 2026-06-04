@@ -1,0 +1,38 @@
+# @package _global_
+
+# IGC-net configuration for CAPO pipeline (`pipelines/train_igc.py`)
+model:
+  name: igc_tuned_tau15_numz5
+
+  # IGC-net architecture
+  # Paper-style tuning uses d_yxa = d_y + d_x + d_a.
+  # For the current semi-synthetic MIMIC setting this is typically 17 (= 1 outcome + 15 vitals + 1 treatment).
+  seq_hidden_units: 32
+  hr_size: 32
+  fc_hidden_units: 8
+  dropout_rate: 0.1
+  num_layer: 3
+  num_heads: 2
+  max_grad_norm: 0.0
+  batch_size: 128
+
+  # Attention / positional encoding
+  attn_dropout: true
+  disable_cross_attention: false
+  isolate_subnetwork: _
+  self_positional_encoding_absolute: false
+  self_positional_encoding_trainable: true
+  self_positional_encoding_max_relative_position: 15
+
+  # Optimizer
+  optimizer_cls: adam
+  learning_rate: 5e-3
+  weight_decay: 0.0
+  lr_scheduler: false
+
+  # Hyperparameter tuning
+  tune_hparams: false
+  
+exp:
+  update_alpha: false
+  output_dir: './results/igc_tuned_tau15_numz5'
