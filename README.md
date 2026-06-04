@@ -75,4 +75,6 @@ Override concurrency and seeds via environment variables, e.g. `GPU_IDS=0,1 N_RE
 python pipelines/aggregate_results.py
 ```
 
-Optional flags: `--results-dir`, `--n-repeats`, `--exp-seed-start` (default 1800).
+## Acknowledgments
+
+This repository builds on the code structure adapted from the [G-transformer](https://github.com/konstantinhess/G_transformer) and [DeepLTMLE](https://github.com/shirakawatoru/dltmle-icml-2024). We thank the authors of those projects for making their work available.
